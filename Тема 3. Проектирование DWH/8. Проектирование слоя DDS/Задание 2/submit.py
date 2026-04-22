@@ -2,6 +2,7 @@ import os
  
 import requests
 
+
 def submit(t_code, rlz_file=''):
     user_code = ''
     if rlz_file:
@@ -18,8 +19,9 @@ def submit(t_code, rlz_file=''):
             "test": t_code
             })
 
-    print(r.json()['stderr'].replace('/app/__test.py',rlz_file))
+    print(r.json()['stderr'].replace('/app/__test.py', rlz_file))
     print(r.json()['stdout'])
+
 
 if __name__ == '__main__':
     submit(
